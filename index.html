@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 1: 4-Bit Binary Adder-Subtractor | Neo-Brutalist Digital Lab</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. FIXED NAVIGATION ==================== -->
+  <header class="nb-nav">
+    <div class="container nb-nav-inner">
+      <a href="#top" class="nb-brand">
+        <span class="nb-logo-img-box">
+          <img src="assets/rmuti-logo.png" alt="RMUTI KKC Logo" class="nb-logo-img" />
+        </span>
+        <span class="nb-brand-stack">
+          <span class="nb-brand-text">RMUTI <span class="nb-brand-sub">KKC</span></span>
+          <span class="nb-brand-kicker">LAB 1 • DIGITAL</span>
+        </span>
+      </a>
+
+      <nav class="nb-links" aria-label="เมนูหลัก">
+        <a href="#step-1">1. ฐานสอง</a>
+        <a href="#step-2">2. Adder</a>
+        <a href="#step-3">3. Simulator</a>
+        <a href="#step-4">4. Pinout</a>
+        <a href="#step-5">5. ต่อบอร์ดจริง</a>
+      </nav>
+
+      <a href="#step-3" class="nb-btn nb-btn-black nb-btn-sm">เริ่มจำลองวงจร →</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="nb-hero bg-yellow-dots border-b-2">
+    <div class="container nb-hero-grid">
+      <!-- Left Column -->
+      <div class="nb-hero-copy">
+        <div class="nb-pill-badge">NEW: LAB 1 • ET-BASIC I/O V1.0 + 74LS86N + 74LS83N</div>
+        <h1 class="nb-hero-title">
+          ต่อวงจรบวกและลบ<br />
+          <span class="text-stroke">4-BIT ADDER</span><br />
+          บนบอร์ดทดลองจริง
+        </h1>
+        <p class="nb-hero-desc">
+          สื่อการสอนปฏิบัติการวงจรดิจิทัล ไล่ตั้งแต่พื้นฐานเลขฐานสอง 2's Complement, Half/Full Adder,
+          Interactive Simulation จนถึงเช็กลิสต์การต่อสายทีละเส้นบนบอร์ดจริง
+        </p>
+        <div class="nb-cta-group">
+          <a href="#step-3" class="nb-btn nb-btn-push">ทดลอง Simulator 4-Bit</a>
+          <a href="#step-5" class="nb-btn nb-btn-white">เปิดเช็กลิสต์ต่อบอร์ด</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Browser Mockup Dashboard -->
+      <div class="nb-browser">
+        <div class="nb-browser-bar">
+          <div class="nb-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="nb-url-bar">lab1-adder-subtractor.github.io</div>
+        </div>
+        <div class="nb-browser-body">
+          <div class="nb-mock-grid">
+            <div class="nb-mock-panel bg-sage">
+              <span class="mock-kicker">IC บน BREADBOARD</span>
+              <div class="mock-big">2 ตัว</div>
+              <div class="mock-sub">74LS86N + 74LS83N</div>
+            </div>
+            <div class="nb-mock-panel bg-charcoal text-white">
+              <span class="mock-kicker text-sage">โหมดการทำงาน</span>
+              <div class="mock-big text-yellow">ADD / SUB</div>
+              <div class="mock-sub">2's Complement (M=0/1)</div>
+            </div>
+          </div>
+          <div class="nb-mock-chart">
+            <div class="mock-chart-head">
+              <strong>โครงสร้างการเรียนรู้ 5 ขั้นตอน</strong>
+              <span class="mock-tag">LIVE SIM</span>
+            </div>
+            <div class="mock-bars">
+              <div class="mock-bar-item"><span>01 2's Comp</span><div class="bar-track"><div class="bar-fill" style="width: 35%"></div></div></div>
+              <div class="mock-bar-item"><span>02 Full Adder</span><div class="bar-track"><div class="bar-fill" style="width: 55%"></div></div></div>
+              <div class="mock-bar-item"><span>03 4-Bit Sim</span><div class="bar-track"><div class="bar-fill bg-yellow" style="width: 85%"></div></div></div>
+              <div class="mock-bar-item"><span>04–05 Hardware</span><div class="bar-track"><div class="bar-fill bg-sage" style="width: 100%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MARQUEE BAR ==================== -->
+  <div class="nb-marquee border-b-2" aria-hidden="true">
+    <div class="nb-marquee-track">
+      <span>74LS83N 4-BIT ADDER</span><span>•</span>
+      <span>74LS86N QUAD XOR</span><span>•</span>
+      <span>2'S COMPLEMENT</span><span>•</span>
+      <span>ET-BASIC I/O V1.0</span><span>•</span>
+      <span>HALF ADDER &amp; FULL ADDER</span><span>•</span>
+      <span>RIPPLE CARRY</span><span>•</span>
+      <span>7-SEGMENT DISPLAY</span><span>•</span>
+      <span>74LS83N 4-BIT ADDER</span><span>•</span>
+      <span>74LS86N QUAD XOR</span><span>•</span>
+      <span>2'S COMPLEMENT</span><span>•</span>
+      <span>ET-BASIC I/O V1.0</span><span>•</span>
+      <span>HALF ADDER &amp; FULL ADDER</span><span>•</span>
+      <span>RIPPLE CARRY</span><span>•</span>
+      <span>7-SEGMENT DISPLAY</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ==================== 4. STEP 1: PROBLEM VS SOLUTION (WHITE) ==================== -->
+  <section id="step-1" class="nb-section bg-white">
+    <div class="container">
+      <div class="nb-section-head">
+        <span class="nb-tag">STEP 01 • พื้นฐาน (15–20 นาที)</span>
+        <h2>ทำไมคอมพิวเตอร์ถึง "ลบเลขด้วยการบวก"?</h2>
+        <p>แทนที่จะสร้างวงจรบวกและวงจรลบแยกกัน 2 ชุด เราใช้หลักการ <strong>2's Complement</strong> เปลี่ยนการลบให้เป็นการบวก: <code>A − B = A + (~B + 1)</code></p>
+      </div>
+
+      <div class="nb-pvs-grid">
+        <!-- Problem Card (Dashed Gray) -->
+        <div class="nb-card-problem">
+          <div class="pvs-badge pvs-badge-bad">✕ วิธีเดิม (สร้างแยกวงจร)</div>
+          <h3>ถ้าสร้างวงจรลบแยกต่างหาก</h3>
+          <ul class="nb-icon-list">
+            <li><span class="ic-x">✕</span> ต้องใช้ IC เพิ่มหลายตัว ทั้งวงจร Adder และ Subtractor แยกกัน</li>
+            <li><span class="ic-x">✕</span> เดินสายบน Breadboard ซับซ้อน เกิดความผิดพลาดง่าย</li>
+            <li><span class="ic-x">✕</span> ต้องเพิ่มวงจร Multiplexer เพื่อสลับเอาต์พุตไปแสดงผล</li>
+          </ul>
+          <div class="nb-example-box">
+            <strong>ตัวอย่าง 2's Complement (7 − 3):</strong><br />
+            • <code>7 = 0111</code>, <code>3 = 0011</code><br />
+            • กลับบิต <code>~3 = 1100</code> แล้ว <code>+ 1</code> = <code>1101 (−3)</code><br />
+            • บวกกัน: <code>0111 + 1101 = (1)0100</code> → ได้ <strong>+4</strong>
+          </div>
+        </div>
+
+        <!-- Solution Card (Yellow + 8px Hard Shadow) + Interactive 2's Comp Sim -->
+        <div class="nb-card-solution">
+          <div class="pvs-badge pvs-badge-good">✓ วิธี 2's Complement (ทดลองคลิกบิตเลย!)</div>
+          <h3>ตัวจำลองแปลงค่า −B อัตโนมัติ</h3>
+
+          <div class="twos-sim">
+            <div class="bit-row-group">
+              <div class="bit-row-label">
+                <span>1. ค่าตั้งต้น <strong>B</strong> (คลิกเปลี่ยนบิต)</span>
+                <span id="twos-dec" class="mono-bold">= 5 (0101)</span>
+              </div>
+              <div class="bit-weights">
+                <span>8 (B4)</span><span>4 (B3)</span><span>2 (B2)</span><span>1 (B1)</span>
+              </div>
+              <div id="twos-bits-input" class="bit-grid"></div>
+            </div>
+
+            <div class="arrow-down">↓ ขั้นที่ 1: กลับบิตทุกตัวด้วย XOR (M = 1)</div>
+
+            <div class="bit-row-group">
+              <div class="bit-row-label">
+                <span>2. 1's Complement (<strong>~B</strong>)</span>
+                <span id="twos-ones-bin" class="mono-bold">1010</span>
+              </div>
+              <div id="twos-bits-ones" class="bit-grid readonly"></div>
+            </div>
+
+            <div class="arrow-down">↓ ขั้นที่ 2: บวกเพิ่ม 1 ทางขา C0 = 1</div>
+
+            <div class="bit-row-group bg-white-solid">
+              <div class="bit-row-label">
+                <span>3. 2's Complement (<strong>−B</strong>)</span>
+                <span id="twos-result-label" class="mono-bold">1011 (แทนค่า −5)</span>
+              </div>
+              <div id="twos-bits-result" class="bit-grid readonly"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. STEP 2: HALF & FULL ADDER (YELLOW FEATURE SECTION) ==================== -->
+  <section id="step-2" class="nb-section bg-yellow-dots border-y-2">
+    <div class="container">
+      <div class="nb-section-head">
+        <span class="nb-tag bg-white">STEP 02 • โครงสร้างภายใน (20–30 นาที)</span>
+        <h2>จาก Half Adder &amp; Full Adder สู่ IC 74LS83N</h2>
+        <p>ทดลองกดสวิตช์อินพุตด้านล่างเพื่อดูเส้นสัญญาณวิ่งผ่านเกตจริง พร้อมตารางความจริง (Truth Table) ที่ไฮไลต์แถวตรงกันแบบเรียลไทม์</p>
+      </div>
+
+      <!-- Interactive Adder Card -->
+      <div class="nb-card nb-shadow-8 bg-white">
+        <div class="card-head-row wrap">
+          <div class="nb-segmented" role="tablist">
+            <button id="btn-ha" class="nb-seg-btn" data-adder="ha">Half Adder (2 อินพุต)</button>
+            <button id="btn-fa" class="nb-seg-btn active" data-adder="fa">Full Adder (3 อินพุต)</button>
+          </div>
+          <div id="adder-formula" class="nb-formula-pill">
+            Sum = A ⊕ B ⊕ Cin &nbsp;|&nbsp; Cout = (A·B) + (Cin·(A⊕B))
+          </div>
+        </div>
+
+        <div class="grid-adder">
+          <div>
+            <div class="adder-controls">
+              <button id="fa-sw-a" class="nb-toggle-pill">A = 0</button>
+              <button id="fa-sw-b" class="nb-toggle-pill">B = 0</button>
+              <button id="fa-sw-cin" class="nb-toggle-pill">Cin = 0</button>
+            </div>
+            <div class="svg-scroll">
+              <svg id="fa-svg" viewBox="0 0 540 250" class="circuit-svg" role="img" aria-label="Half and Full Adder Simulator"></svg>
+            </div>
+            <div id="fa-explain" class="nb-explain-strip">
+              0 + 0 + 0 = 0 (Sum = 0, Cout = 0)
+            </div>
+          </div>
+
+          <div class="truth-wrap">
+            <h4 class="truth-title">ตารางความจริง (Truth Table)</h4>
+            <table class="nb-table" id="fa-truth-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Feature Grid (Neo-Brutalist Cards with 16x16 Sage->Yellow Icon Box) -->
+      <div class="nb-feature-grid mt-24">
+        <div class="nb-feature-card">
+          <div class="nb-icon-box">⊕</div>
+          <h3>Half Adder (HA)</h3>
+          <p>บวกเลขฐานสอง 2 บิต (<code>A, B</code>) ใช้เกต XOR 1 ตัวหาค่า <code>Sum</code> และ AND 1 ตัวหาตัวทด <code>Carry</code></p>
+        </div>
+        <div class="nb-feature-card">
+          <div class="nb-icon-box">+C</div>
+          <h3>Full Adder (FA)</h3>
+          <p>เพิ่มขา <code>Cin</code> เพื่อรับตัวทดจากหลักก่อนหน้า ใช้ 2 XOR, 2 AND และ 1 OR ต่อพ่วงกันได้ไม่จำกัดบิต</p>
+        </div>
+        <div class="nb-feature-card">
+          <div class="nb-icon-box">83</div>
+          <h3>IC 74LS83N (4-Bit)</h3>
+          <p>รวม Full Adder 4 ชุดไว้ในตัวถัง DIP-16 เพียงตัวเดียว ลดการเดินสายจาก 20 เกต เหลือ IC เดียว</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. STEP 3: HOW IT WORKS + 4-BIT SIMULATOR (CHARCOAL DARK) ==================== -->
+  <section id="step-3" class="nb-section bg-charcoal text-white border-b-2">
+    <div class="container">
+      <div class="nb-section-head head-dark">
+        <span class="nb-tag bg-yellow text-black">STEP 03 • SIMULATION หลัก</span>
+        <h2>วงจรบวก-ลบเลข 4 บิต (74LS86N + 74LS83N)</h2>
+        <p class="text-sage">เข้าใจกลไกการทำงาน 3 ขั้นตอน แล้วทดลองคลิกเปลี่ยนบิตบน Browser Mockup Simulator ด้านล่าง</p>
+      </div>
+
+      <!-- 3-Step Horizontal Flow -->
+      <div class="nb-flow">
+        <div class="nb-flow-line" aria-hidden="true"></div>
+        <div class="nb-flow-step">
+          <div class="nb-flow-circle ring-sage">01</div>
+          <h3>ป้อนอินพุต A, B และ Mode</h3>
+          <p>เลือก <code>M = 0</code> เพื่อบวก หรือ <code>M = 1</code> เพื่อลบผ่านสวิตช์ <code>SLIDE SW0</code></p>
+        </div>
+        <div class="nb-flow-step">
+          <div class="nb-flow-circle ring-yellow">02</div>
+          <h3>XOR กลับบิต B อัตโนมัติ</h3>
+          <p><code>74LS86N</code> ทำหน้าที่ Controlled Inverter: <code>B ⊕ 0 = B</code> และ <code>B ⊕ 1 = ~B</code></p>
+        </div>
+        <div class="nb-flow-step">
+          <div class="nb-flow-circle ring-white">03</div>
+          <h3>74LS83N บวกและแสดงผล</h3>
+          <p>คำนวณ <code>A + B' + C0</code> ออกทาง <strong>7-Segment</strong> และไฟสถานะ <strong>C4 (Carry Out)</strong></p>
+        </div>
+      </div>
+
+      <!-- Full Interactive 4-Bit Simulator inside Browser Mockup -->
+      <div class="nb-browser nb-browser-wide mt-28">
+        <div class="nb-browser-bar">
+          <div class="nb-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="nb-url-bar">4-bit-adder-subtractor-simulator (Interactive)</div>
+        </div>
+        <div class="nb-browser-body text-black">
+          <!-- Toolbar -->
+          <div class="sim-toolbar">
+            <div class="toolbar-group">
+              <button id="sim4-mode-btn" class="nb-btn nb-btn-yellow nb-btn-sm">โหมด: บวก (M=0)</button>
+              <span class="toolbar-label">ตัวอย่าง:</span>
+              <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="add1">3 + 5</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="add2">9 + 8</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="sub1">7 − 3</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="sub0">5 − 5</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="sub2">3 − 5</button>
+            </div>
+            <button id="sim4-demo-btn" class="nb-btn nb-btn-black nb-btn-sm">▶ เล่นเดโมอัตโนมัติ</button>
+          </div>
+
+          <!-- Animated SVG -->
+          <div class="svg-scroll">
+            <svg id="sim4-svg" viewBox="0 0 780 330" class="circuit-svg circuit-svg-lg" role="img" aria-label="4-Bit Adder-Subtractor Circuit Animation">
+              <text x="76" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">อินพุต (คลิกเปลี่ยนบิต)</text>
+              <text x="285" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">IC1: 74LS86N (XOR × 4)</text>
+              <text x="480" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">IC2: 74LS83N (4-Bit Adder)</text>
+              <text x="684" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">ET-BASIC I/O แสดงผล</text>
+
+              <g id="sim4-wires"></g>
+
+              <!-- Word A -->
+              <rect x="10" y="28" width="134" height="108" rx="8" fill="#ffffff" stroke="#000000" stroke-width="2" />
+              <text x="22" y="46" font-size="12" font-weight="700" fill="#000000">Word A</text>
+              <text id="sim4-a-dec" x="132" y="46" text-anchor="end" font-size="12" font-weight="700" fill="#000000">= 3</text>
+              <g id="sim4-sw-a"></g>
+
+              <!-- Word B -->
+              <rect x="10" y="148" width="134" height="108" rx="8" fill="#ffffff" stroke="#000000" stroke-width="2" />
+              <text x="22" y="166" font-size="12" font-weight="700" fill="#000000">Word B</text>
+              <text id="sim4-b-dec" x="132" y="166" text-anchor="end" font-size="12" font-weight="700" fill="#000000">= 5</text>
+              <g id="sim4-sw-b"></g>
+
+              <!-- Mode Switch -->
+              <g id="sim4-mode-box" class="clickable">
+                <rect id="sim4-mode-rect" x="10" y="268" width="134" height="48" rx="8" fill="#ffe17c" stroke="#000000" stroke-width="2" />
+                <text x="77" y="287" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">SLIDE SW0 (Mode)</text>
+                <text id="sim4-mode-text" x="77" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">M = 0 (ADD +)</text>
+              </g>
+
+              <!-- 74LS86N -->
+              <rect x="224" y="148" width="122" height="122" rx="8" fill="#b7c6c2" stroke="#000000" stroke-width="2" />
+              <text x="285" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#000000">74LS86N</text>
+              <g id="sim4-xors"></g>
+
+              <!-- 74LS83N -->
+              <rect x="408" y="36" width="144" height="250" rx="10" fill="#ffffff" stroke="#000000" stroke-width="2" />
+              <path d="M 468 36 A 12 12 0 0 0 492 36" fill="none" stroke="#000000" stroke-width="2" />
+              <text x="480" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#000000">74LS83N</text>
+              <text x="480" y="83" text-anchor="middle" font-size="12" fill="#4b5563">4-Bit Full Adder</text>
+
+              <rect x="420" y="94" width="120" height="36" rx="6" fill="#ffe17c" stroke="#000000" stroke-width="1.5" />
+              <text x="480" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#000000">Pin 5 = +5V</text>
+              <text x="480" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">Pin 12 = GND</text>
+
+              <text id="sim4-eq1" x="480" y="158" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#000000">A  = 0011</text>
+              <text id="sim4-eq2" x="480" y="177" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#000000">B' = 0101</text>
+              <text id="sim4-eq3" x="480" y="196" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#d97706">C0 = 0</text>
+              <line x1="432" y1="206" x2="528" y2="206" stroke="#000000" stroke-width="1.5" />
+              <text id="sim4-eq4" x="480" y="225" text-anchor="middle" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#000000">S  = 1000</text>
+              <text id="sim4-eq5" x="480" y="244" text-anchor="middle" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#4b5563">C4 = 0</text>
+              <text x="480" y="276" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">C0 (Pin 13)</text>
+
+              <!-- Output Display -->
+              <rect x="606" y="28" width="162" height="288" rx="10" fill="#ffffff" stroke="#000000" stroke-width="2" />
+              <text x="687" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#000000">Result (7-Segment)</text>
+
+              <rect x="647" y="56" width="80" height="114" rx="8" fill="#171e19" stroke="#000000" stroke-width="2" />
+              <g transform="translate(661, 66)">
+                <polygon id="s4-seg-a" points="8,0 44,0 38,8 14,8" class="seg-off" />
+                <polygon id="s4-seg-b" points="46,2 52,8 52,42 46,46 40,40 40,10" class="seg-off" />
+                <polygon id="s4-seg-c" points="46,50 52,54 52,88 46,94 40,86 40,56" class="seg-off" />
+                <polygon id="s4-seg-d" points="8,96 44,96 38,88 14,88" class="seg-off" />
+                <polygon id="s4-seg-e" points="6,50 12,56 12,86 6,94 0,88 0,54" class="seg-off" />
+                <polygon id="s4-seg-f" points="6,2 12,10 12,40 6,46 0,42 0,8" class="seg-off" />
+                <polygon id="s4-seg-g" points="8,48 14,44 38,44 44,48 38,52 14,52" class="seg-off" />
+              </g>
+
+              <text x="687" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">S4   S3   S2   S1</text>
+              <g id="sim4-out-leds"></g>
+
+              <line x1="620" y1="228" x2="754" y2="228" stroke="#000000" stroke-width="1.5" />
+              <circle id="sim4-led-c4" cx="638" cy="256" r="9" fill="#16a34a" stroke="#000000" stroke-width="2" />
+              <text id="sim4-lbl-c4" x="656" y="260" font-size="12" font-weight="700" fill="#000000">C4 = 0 (ไม่มีทด)</text>
+
+              <circle id="sim4-led-m" cx="638" cy="290" r="9" fill="#16a34a" stroke="#000000" stroke-width="2" />
+              <text id="sim4-lbl-m" x="656" y="294" font-size="12" font-weight="700" fill="#000000">Mode: บวก (+)</text>
+            </svg>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="sim-status-bar">
+            <div id="sim4-math" class="mono-bold">3 + 5 = 8</div>
+            <div id="sim4-note" class="muted-text">โหมดบวก: XOR ส่งผ่าน B ปกติ และ C0 = 0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. STEP 4: PINOUT & BENTO PITFALLS (WHITE) ==================== -->
+  <section id="step-4" class="nb-section bg-white border-b-2">
+    <div class="container">
+      <div class="nb-section-head">
+        <span class="nb-tag">STEP 04 • เตรียมต่อ HARDWARE</span>
+        <h2>คู่มือขา IC (Pinout Explorer) &amp; จุดที่พลาดบ่อย</h2>
+        <p>คลิกหรือชี้ที่ขาของ IC แต่ละตัวเพื่อดูตำแหน่งการต่อสายเข้าบอร์ด <code>ET-BASIC I/O V1.0</code></p>
+      </div>
+
+      <!-- Pinout Cards -->
+      <div class="grid-2">
+        <div class="nb-card nb-shadow-4 bg-white">
+          <div class="card-head-row">
+            <h3>IC1: 74LS86N (DIP-14)</h3>
+            <span class="nb-pill-sm bg-sage">Quad 2-Input XOR</span>
+          </div>
+          <div id="pinout-7486" class="pinout-box"></div>
+          <div id="pin-info-7486" class="pin-info-bar">คลิกที่ขาใดก็ได้เพื่อดูรายละเอียดการต่อสาย</div>
+        </div>
+
+        <div class="nb-card nb-shadow-4 bg-white">
+          <div class="card-head-row">
+            <h3>IC2: 74LS83N (DIP-16)</h3>
+            <span class="nb-pill-sm bg-yellow">ระวัง Pin 5 (+5V) / 12 (GND)</span>
+          </div>
+          <div id="pinout-7483" class="pinout-box"></div>
+          <div id="pin-info-7483" class="pin-info-bar">คลิกที่ขาใดก็ได้เพื่อดูรายละเอียดการต่อสาย</div>
+        </div>
+      </div>
+
+      <!-- 3-Column Bento Grid (Sage, Yellow 8px Shadow, Dark Gray #272727) -->
+      <div class="nb-bento-grid mt-24">
+        <div class="nb-bento-card bg-sage">
+          <span class="nb-bento-pill">ข้อควรระวัง #1 • LSB / MSB</span>
+          <h3>อย่านับหลักสลับด้าน</h3>
+          <p><code>A1, B1, S1</code> คือหลักขวาสุด (น้ำหนัก 1) ส่วน <code>A4, B4, S4</code> คือหลักซ้ายสุด (น้ำหนัก 8) และหันรอยบาก IC ขึ้นด้านบนเสมอ</p>
+        </div>
+
+        <div class="nb-bento-card bg-yellow nb-shadow-8">
+          <span class="nb-bento-pill">อันตรายสูงสุด #2 • ไฟเลี้ยง IC</span>
+          <h3>74LS83N ใช้ Pin 5 &amp; 12!</h3>
+          <p>ขาไฟเลี้ยงของ <code>74LS83N</code> คือ <strong>Pin 5 = +5V</strong> และ <strong>Pin 12 = GND</strong> (ไม่ใช่มุม 16/8 เหมือน 74LS ทั่วไป) เช็กก่อนเปิดสวิตช์ไฟทุกครั้ง!</p>
+        </div>
+
+        <div class="nb-bento-card bg-darkgray text-white">
+          <span class="nb-bento-pill text-black">เทคนิคอ่านค่า #3 • Carry Out</span>
+          <h3>วิธีแปลผล C4 ในโหมดลบ</h3>
+          <p>เมื่อ <code>M = 1</code>: ถ้า <code>C4 = 1</code> แปลว่าผลลัพธ์เป็นบวก/ศูนย์ อ่านจาก 7-Segment ได้ทันที แต่ถ้า <code>C4 = 0</code> แปลว่าติดลบในรูป 2's Complement</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. STEP 5: CHECKLIST & TEST CASES (SAGE BACKGROUND) ==================== -->
+  <section id="step-5" class="nb-section bg-sage border-b-2">
+    <div class="container">
+      <div class="nb-section-head">
+        <span class="nb-tag bg-white">STEP 05 • ปฏิบัติการจริง (60–90 นาที)</span>
+        <h2>เช็กลิสต์ต่อบอร์ดจริง &amp; ตารางทดสอบ</h2>
+        <p>ติ๊กถูกทีละเส้นระหว่างเดินสายบน Breadboard (บันทึกความคืบหน้าอัตโนมัติ) จากนั้นทดสอบวงจรตามตาราง 5 ข้อด้านล่าง</p>
+      </div>
+
+      <!-- Checklist Card -->
+      <div class="nb-card nb-shadow-8 bg-white">
+        <div class="card-head-row wrap">
+          <div>
+            <h3>เช็กลิสต์การเดินสาย (Wiring Checklist)</h3>
+            <p id="checklist-progress-text" class="muted-text">ต่อเสร็จแล้ว 0 / 19 รายการ</p>
+          </div>
+          <button id="btn-reset-checklist" class="nb-btn nb-btn-white nb-btn-sm">รีเซ็ตเช็กลิสต์</button>
+        </div>
+        <div class="nb-progress-track">
+          <div id="checklist-progress-bar" class="nb-progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="wiring-checklist" class="checklist-groups"></div>
+      </div>
+
+      <!-- Test Cases Table -->
+      <div class="nb-card nb-shadow-8 bg-white mt-24">
+        <div class="card-head-row wrap">
+          <h3>ตารางทดสอบการทำงาน (Test Cases บังคับ 5 ข้อ)</h3>
+          <button id="btn-toggle-answers" class="nb-btn nb-btn-yellow nb-btn-sm">ซ่อนเฉลย (สำหรับ นศ. ทดลองเอง)</button>
+        </div>
+        <div class="table-scroll">
+          <table class="nb-table" id="lab-test-table">
+            <thead>
+              <tr>
+                <th>ข้อ</th>
+                <th>โหมด (M)</th>
+                <th>Word A</th>
+                <th>Word B</th>
+                <th>ผลลัพธ์ S4..S1</th>
+                <th>7-Segment</th>
+                <th>C4</th>
+                <th>ความหมาย</th>
+                <th>ลองใน Sim</th>
+              </tr>
+            </thead>
+            <tbody id="lab-test-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Asymmetric-Corner Summary Cards (Template Testimonials Style) -->
+      <div class="nb-asym-grid mt-24">
+        <div class="nb-asym-card">
+          <div class="nb-stars">★★★★★</div>
+          <p><strong>อุปกรณ์บน Breadboard:</strong> ใช้เพียง <code>74LS86N</code> (1 ตัว) + <code>74LS83N</code> (1 ตัว) + สายจั๊มป์ ~35 เส้น</p>
+          <div class="asym-foot">Hardware BOM • 2 ICs Only</div>
+        </div>
+        <div class="nb-asym-card">
+          <div class="nb-stars">★★★★★</div>
+          <p><strong>ตรวจคำตอบได้เอง:</strong> กดปุ่ม <em>"ดูใน Sim"</em> ในตารางด้านบน เพื่อเทียบค่ากับบอร์ดจริงก่อนเรียกอาจารย์ตรวจ</p>
+          <div class="asym-foot">Self-Check Workflow</div>
+        </div>
+        <div class="nb-asym-card">
+          <div class="nb-stars">★★★★★</div>
+          <p><strong>พร้อมใช้งานบนมือถือ:</strong> สแกน QR Code จากหน้าห้องเรียนเพื่อเปิดเช็กลิสต์และดู Pinout ระหว่างต่อวงจรได้ทันที</p>
+          <div class="asym-foot">GitHub Pages Ready</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FINAL CTA & FOOTER ==================== -->
+  <section class="nb-final-cta bg-yellow-dots border-b-2">
+    <div class="container nb-cta-center">
+      <h2>พร้อมลงมือต่อวงจร 4-Bit บนบอร์ดจริงแล้วหรือยัง?</h2>
+      <p>ย้อนกลับไปทดลองเปลี่ยนบิตใน Simulator หรือเปิดคู่มือ Pinout ระหว่างต่อสายได้เลย</p>
+      <div class="nb-cta-group center">
+        <a href="#step-3" class="nb-btn nb-btn-push">เปิด 4-Bit Simulator</a>
+        <a href="#step-4" class="nb-btn nb-btn-white">ดูคู่มือ Pinout</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="nb-footer bg-charcoal text-white">
+    <div class="container nb-footer-grid">
+      <div>
+        <div class="nb-brand" style="margin-bottom: 10px;">
+          <span class="nb-logo-img-box">
+            <img src="assets/rmuti-logo.png" alt="RMUTI KKC Logo" class="nb-logo-img" />
+          </span>
+          <span class="nb-brand-stack">
+            <span class="nb-brand-text text-white">RMUTI <span class="text-yellow">KKC</span></span>
+            <span class="nb-brand-kicker text-sage">LAB 1 • DIGITAL</span>
+          </span>
+        </div>
+        <p class="text-sage footer-desc">สื่อการสอนปฏิบัติการวงจรดิจิทัล 4-Bit Adder-Subtractor สำหรับบอร์ด ET-BASIC I/O V1.0</p>
+      </div>
+      <div>
+        <h4>บทเรียน</h4>
+        <ul class="footer-links">
+          <li><a href="#step-1">1. ฐานสอง &amp; 2's Comp</a></li>
+          <li><a href="#step-2">2. Half &amp; Full Adder</a></li>
+          <li><a href="#step-3">3. 4-Bit Simulator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ปฏิบัติการ</h4>
+        <ul class="footer-links">
+          <li><a href="#step-4">4. คู่มือ Pinout</a></li>
+          <li><a href="#step-5">5. เช็กลิสต์ต่อสาย</a></li>
+          <li><a href="#step-5">ตาราง Test Cases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>IC หลักที่ใช้</h4>
+        <div class="nb-social-row">
+          <a href="#step-4" class="nb-sq-icon" title="74LS86N">86</a>
+          <a href="#step-4" class="nb-sq-icon" title="74LS83N">83</a>
+          <a href="#step-3" class="nb-sq-icon" title="Simulator">SIM</a>
+          <a href="#top" class="nb-sq-icon" title="กลับด้านบน">↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/basics.js"></script>
+  <script src="js/adder4bit.js"></script>
+  <script src="js/wiring.js"></script>
+</body>
+</html>
