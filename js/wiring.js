@@ -250,24 +250,21 @@
     { no: 5, M: 1, A: 3, B: 5, S: '1110', seg: 'E (ติดลบ)', C4: 0, note: "3 − 5 = −2 (2's Comp: 1110)" }
   ];
 
-  let hideAnswers = false;
   const tbody = document.getElementById('lab-test-tbody');
-  const toggleBtn = document.getElementById('btn-toggle-answers');
 
   function renderTests() {
     tbody.innerHTML = '';
     testCases.forEach(tc => {
       const tr = document.createElement('tr');
-      const ansClass = hideAnswers ? 'ans-hidden' : '';
       tr.innerHTML = `
         <td>${tc.no}</td>
         <td><strong>${tc.M === 0 ? '0 (บวก)' : '1 (ลบ)'}</strong></td>
         <td class="mono-bold">${tc.A} (${tc.A.toString(2).padStart(4, '0')})</td>
         <td class="mono-bold">${tc.B} (${tc.B.toString(2).padStart(4, '0')})</td>
-        <td class="mono-accent ${ansClass}">${tc.S}</td>
-        <td class="mono-bold ${ansClass}">${tc.seg}</td>
-        <td class="mono-bold ${ansClass}">${tc.C4}</td>
-        <td class="${ansClass}">${tc.note}</td>
+        <td class="mono-accent">${tc.S}</td>
+        <td class="mono-bold">${tc.seg}</td>
+        <td class="mono-bold">${tc.C4}</td>
+        <td>${tc.note}</td>
         <td><button class="nb-btn nb-btn-white nb-btn-xs try-sim-btn">ดูใน Sim</button></td>
       `;
       tr.querySelector('.try-sim-btn').addEventListener('click', () => {
@@ -276,12 +273,6 @@
       tbody.appendChild(tr);
     });
   }
-
-  toggleBtn.addEventListener('click', () => {
-    hideAnswers = !hideAnswers;
-    toggleBtn.textContent = hideAnswers ? 'แสดงเฉลยทั้งหมด' : 'ซ่อนเฉลย (สำหรับ นศ. ทดลองเอง)';
-    renderTests();
-  });
 
   renderTests();
 })();
