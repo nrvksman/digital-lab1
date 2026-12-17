@@ -637,6 +637,7 @@ code {
 }
 
 .adder-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.sim4-ic-btn.active { background: var(--danger); color: var(--white); }
 .nb-toggle-pill {
   padding: 7px 14px;
   border: 2px solid var(--black);

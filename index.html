@@ -299,6 +299,10 @@
           <div class="sim-toolbar">
             <div class="toolbar-group">
               <button id="sim4-mode-btn" class="nb-btn nb-btn-yellow nb-btn-sm">โหมด: บวก (M=0)</button>
+              <span class="toolbar-label">IC ตัวบวก:</span>
+              <button class="nb-btn nb-btn-white nb-btn-xs sim4-ic-btn active" data-ic="7483">74LS83N</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs sim4-ic-btn" data-ic="74283">74LS283N</button>
+              <button class="nb-btn nb-btn-white nb-btn-xs sim4-ic-btn" data-ic="74283hc">74HC283N</button>
               <span class="toolbar-label">ตัวอย่าง:</span>
               <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="add1">3 + 5</button>
               <button class="nb-btn nb-btn-white nb-btn-xs preset-btn" data-preset="add2">9 + 8</button>
@@ -314,7 +318,7 @@
             <svg id="sim4-svg" viewBox="0 0 780 330" class="circuit-svg circuit-svg-lg" role="img" aria-label="4-Bit Adder-Subtractor Circuit Animation">
               <text x="76" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">อินพุต (คลิกเปลี่ยนบิต)</text>
               <text x="285" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">IC1: 74LS86N (XOR × 4)</text>
-              <text x="480" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">IC2: 74LS83N (4-Bit Adder)</text>
+              <text id="sim4-ic2-title" x="480" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">IC2: 74LS83N (4-Bit Adder)</text>
               <text x="684" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4b5563">ET-BASIC I/O แสดงผล</text>
 
               <g id="sim4-wires"></g>
@@ -346,12 +350,12 @@
               <!-- 74LS83N -->
               <rect x="408" y="36" width="144" height="250" rx="10" fill="#ffffff" stroke="#000000" stroke-width="2" />
               <path d="M 468 36 A 12 12 0 0 0 492 36" fill="none" stroke="#000000" stroke-width="2" />
-              <text x="480" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#000000">74LS83N</text>
+              <text id="sim4-adder-name" x="480" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#000000">74LS83N</text>
               <text x="480" y="83" text-anchor="middle" font-size="12" fill="#4b5563">4-Bit Full Adder</text>
 
               <rect x="420" y="94" width="120" height="36" rx="6" fill="#ffe17c" stroke="#000000" stroke-width="1.5" />
-              <text x="480" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#000000">Pin 5 = +5V</text>
-              <text x="480" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">Pin 12 = GND</text>
+              <text id="sim4-adder-power1" x="480" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#000000">Pin 5 = +5V</text>
+              <text id="sim4-adder-power2" x="480" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#000000">Pin 12 = GND</text>
 
               <text id="sim4-eq1" x="480" y="158" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#000000">A  = 0011</text>
               <text id="sim4-eq2" x="480" y="177" text-anchor="middle" font-size="12" font-family="JetBrains Mono, monospace" fill="#000000">B' = 0101</text>
@@ -420,8 +424,13 @@
 
         <div class="nb-card nb-shadow-4 bg-white">
           <div class="card-head-row">
-            <h3>IC2: 74LS83N (DIP-16)</h3>
-            <span class="nb-pill-sm bg-yellow">ระวัง Pin 5 (+5V) / 12 (GND)</span>
+            <h3 id="pinout-adder-title">IC2: 74LS83N (DIP-16)</h3>
+            <span id="pinout-adder-pill" class="nb-pill-sm bg-yellow">ระวัง Pin 5 (+5V) / 12 (GND)</span>
+          </div>
+          <div class="adder-controls" aria-label="เลือก IC ตัวบวก">
+            <button class="nb-toggle-pill pinout-adder-btn active" data-adder="7483">74LS83N</button>
+            <button class="nb-toggle-pill pinout-adder-btn" data-adder="74283">74LS283N</button>
+            <button class="nb-toggle-pill pinout-adder-btn" data-adder="74283hc">74HC283N</button>
           </div>
           <div id="pinout-7483" class="pinout-box"></div>
           <div id="pin-info-7483" class="pin-info-bar">คลิกที่ขาใดก็ได้เพื่อดูรายละเอียดการต่อสาย</div>
@@ -438,8 +447,8 @@
 
         <div class="nb-bento-card bg-yellow nb-shadow-8">
           <span class="nb-bento-pill">อันตรายสูงสุด #2 • ไฟเลี้ยง IC</span>
-          <h3>74LS83N ใช้ Pin 5 &amp; 12!</h3>
-          <p>ขาไฟเลี้ยงของ <code>74LS83N</code> คือ <strong>Pin 5 = +5V</strong> และ <strong>Pin 12 = GND</strong> (ไม่ใช่มุม 16/8 เหมือน 74LS ทั่วไป) เช็กก่อนเปิดสวิตช์ไฟทุกครั้ง!</p>
+          <h3 id="adder-power-warning-title">74LS83N ใช้ Pin 5 &amp; 12!</h3>
+          <p id="adder-power-warning-text">ขาไฟเลี้ยงของ <code>74LS83N</code> คือ <strong>Pin 5 = +5V</strong> และ <strong>Pin 12 = GND</strong> (ไม่ใช่มุม 16/8 เหมือน 74LS ทั่วไป) เช็กก่อนเปิดสวิตช์ไฟทุกครั้ง!</p>
         </div>
 
         <div class="nb-bento-card bg-darkgray text-white">
@@ -467,7 +476,12 @@
             <h3>เช็กลิสต์การเดินสาย (Wiring Checklist)</h3>
             <p id="checklist-progress-text" class="muted-text">ต่อเสร็จแล้ว 0 / 19 รายการ</p>
           </div>
-          <button id="btn-reset-checklist" class="nb-btn nb-btn-white nb-btn-sm">รีเซ็ตเช็กลิสต์</button>
+          <div class="adder-controls">
+            <button class="nb-toggle-pill wiring-adder-btn active" data-adder="7483">74LS83N</button>
+            <button class="nb-toggle-pill wiring-adder-btn" data-adder="74283">74LS283N</button>
+            <button class="nb-toggle-pill wiring-adder-btn" data-adder="74283hc">74HC283N</button>
+            <button id="btn-reset-checklist" class="nb-btn nb-btn-white nb-btn-sm">รีเซ็ตเช็กลิสต์</button>
+          </div>
         </div>
         <div class="nb-progress-track">
           <div id="checklist-progress-bar" class="nb-progress-fill" style="width: 0%"></div>
@@ -504,7 +518,7 @@
       <div class="nb-asym-grid mt-24">
         <div class="nb-asym-card">
           <div class="nb-stars">★★★★★</div>
-          <p><strong>อุปกรณ์บน Breadboard:</strong> ใช้เพียง <code>74LS86N</code> (1 ตัว) + <code>74LS83N</code> (1 ตัว) + สายจั๊มป์ ~35 เส้น</p>
+          <p><strong>อุปกรณ์บน Breadboard:</strong> ใช้เพียง <code>74LS86N</code> (1 ตัว) + <code id="hardware-adder-name">74LS83N</code> (1 ตัว) + สายจั๊มป์ ~35 เส้น</p>
           <div class="asym-foot">Hardware BOM • 2 ICs Only</div>
         </div>
         <div class="nb-asym-card">

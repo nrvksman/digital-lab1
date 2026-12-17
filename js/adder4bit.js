@@ -1,6 +1,7 @@
 // ==================== STEP 3: 4-BIT ADDER-SUBTRACTOR SIMULATOR ====================
 (function () {
   let state = { A: 3, B: 5, M: 0 };
+  let selectedIC = '7483';
   let demoRunning = false;
   let demoIdx = 0;
   let demoTimer = null;
@@ -32,6 +33,16 @@
 
   function render() {
     const { A, B, M } = state;
+    const icName = selectedIC === '7483'
+      ? '74LS83N'
+      : (selectedIC === '74283hc' ? '74HC283N' : '74LS283N');
+    const powerText = selectedIC === '7483'
+      ? ['Pin 5 = +5V', 'Pin 12 = GND']
+      : ['Pin 16 = VCC', 'Pin 8 = GND'];
+    document.getElementById('sim4-adder-name').textContent = icName;
+    document.getElementById('sim4-adder-power1').textContent = powerText[0];
+    document.getElementById('sim4-adder-power2').textContent = powerText[1];
+    document.getElementById('sim4-ic2-title').textContent = `IC2: ${icName} (4-Bit Adder)`;
     const aBits = bits4(A);
     const bBits = bits4(B);
     const bpBits = bBits.map(b => b ^ M);
@@ -259,6 +270,14 @@
     btn.addEventListener('click', () => {
       stopDemo();
       state = { ...presets[btn.dataset.preset] };
+      render();
+    });
+  });
+
+  document.querySelectorAll('.sim4-ic-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedIC = btn.dataset.ic;
+      document.querySelectorAll('.sim4-ic-btn').forEach(b => b.classList.toggle('active', b === btn));
       render();
     });
   });
